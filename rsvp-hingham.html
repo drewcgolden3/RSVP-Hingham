@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RSVP Hingham — Stationery, Gifts & Wedding Invitations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a1a;
+  --ink-lt:#555;
+  --blush:#f5ede8;
+  --sage:#e8ede8;
+  --cream:#faf7f3;
+  --white:#fff;
+  --border:#e8e0d8;
+  --gold:#9a7b4f;
+  --gold-lt:#b89a6a;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --script:'Great Vibes',cursive;
+  --sans:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--ink);overflow-x:hidden;font-weight:300}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ── PLACEHOLDER ── */
+.ph{
+  background:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;overflow:hidden;
+  color:var(--gold);font-family:var(--sans);
+  font-size:.62rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+}
+.ph svg{width:26px;height:26px;opacity:.28}
+.ph span{text-align:center;padding:0 1.5rem;line-height:1.7;opacity:.55}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:72px;
+}
+.nav-logo{
+  display:flex;flex-direction:column;line-height:1;
+}
+.nav-logo-main{
+  font-family:var(--script);font-size:2rem;color:var(--ink);letter-spacing:.02em;
+}
+.nav-logo-sub{
+  font-size:.52rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-top:1px;
+}
+.nav-menu{
+  display:flex;list-style:none;height:72px;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nav-menu > li{position:relative}
+.nav-menu > li > a{
+  display:flex;align-items:center;height:72px;
+  padding:0 1.1rem;font-size:.68rem;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-lt);transition:color .2s;
+}
+.nav-menu > li > a:hover{color:var(--gold)}
+.dropdown{
+  position:absolute;top:100%;left:0;
+  background:var(--white);
+  border-top:1px solid var(--gold);
+  border:1px solid var(--border);border-top:2px solid var(--gold);
+  min-width:210px;
+  box-shadow:0 10px 40px rgba(0,0,0,.07);
+  opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:all .2s;z-index:300;
+}
+.nav-menu > li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{
+  display:block;padding:11px 20px;
+  font-size:.7rem;font-weight:300;letter-spacing:.1em;
+  color:var(--ink-lt);border-bottom:1px solid var(--border);transition:color .15s;
+}
+.dropdown a:last-child{border-bottom:none}
+.dropdown a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:1.5rem}
+.nav-appt{
+  font-size:.65rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--ink);color:var(--white);
+  padding:10px 20px;transition:background .2s;
+}
+.nav-appt:hover{background:var(--gold)}
+.nav-phone{font-size:.7rem;letter-spacing:.08em;color:var(--ink-lt);transition:color .2s}
+.nav-phone:hover{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.hero-img .ph{height:100%;min-height:640px}
+.hero-copy{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 5rem 5rem 6rem;background:var(--blush);
+}
+.eyebrow{
+  font-size:.6rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+}
+.hero-copy h1{
+  font-family:var(--serif);font-size:clamp(2.6rem,4vw,4.2rem);
+  font-weight:300;line-height:1.12;color:var(--ink);margin-bottom:1.5rem;
+}
+.hero-copy h1 em{font-style:italic}
+.hero-copy p{
+  font-size:.9rem;font-weight:300;line-height:1.95;
+  color:var(--ink-lt);max-width:400px;margin-bottom:2.5rem;
+}
+.hero-btns{display:flex;gap:1rem;align-items:center}
+.btn-dark{
+  font-size:.65rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+  background:var(--ink);color:var(--white);padding:13px 28px;
+  display:inline-block;transition:background .2s;
+}
+.btn-dark:hover{background:var(--gold)}
+.btn-ghost{
+  font-size:.65rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-lt);border-bottom:1px solid var(--border);padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ── TAG LINE BAR ── */
+.tagline-bar{
+  background:var(--ink);
+  padding:1.5rem 3rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.tagline-bar p{
+  font-family:var(--script);font-size:1.6rem;
+  color:rgba(255,255,255,.85);letter-spacing:.04em;
+  text-align:center;
+}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  display:flex;flex-direction:column;align-items:center;
+  margin-bottom:3.5rem;text-align:center;
+}
+.section-label .eyebrow{margin-bottom:.75rem}
+.section-label h2{
+  font-family:var(--serif);font-size:clamp(2rem,3vw,3rem);
+  font-weight:300;color:var(--ink);
+}
+.section-label h2 em{font-style:italic}
+.section-label p{
+  font-size:.85rem;font-weight:300;color:var(--ink-lt);
+  line-height:1.85;max-width:560px;margin-top:1rem;
+}
+
+/* ── WEDDINGS ── */
+#weddings{padding:5.5rem 3rem;background:var(--white)}
+.wedding-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--border);
+  max-width:1100px;margin:0 auto;
+}
+.wedding-card{background:var(--white);overflow:hidden}
+.wedding-card .ph{height:360px}
+.wedding-body{padding:2.25rem 2.25rem 2.5rem}
+.wedding-body .eyebrow{margin-bottom:.65rem}
+.wedding-body h3{
+  font-family:var(--serif);font-size:1.65rem;font-weight:300;
+  color:var(--ink);margin-bottom:.65rem;line-height:1.2;
+}
+.wedding-body h3 em{font-style:italic}
+.wedding-body p{font-size:.8rem;line-height:1.85;color:var(--ink-lt);margin-bottom:1.4rem}
+.btn-outline{
+  font-size:.62rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  border:1px solid var(--ink);color:var(--ink);
+  padding:10px 20px;display:inline-block;transition:all .2s;
+}
+.btn-outline:hover{background:var(--ink);color:var(--white)}
+
+/* ── SUITE SHOWCASE (wide full-bleed split) ── */
+.suite-showcase{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:520px;
+}
+.suite-img .ph{height:100%;min-height:520px}
+.suite-copy{
+  background:var(--sage);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 5rem 5rem 6rem;
+}
+.suite-copy .eyebrow{margin-bottom:1.25rem}
+.suite-copy h2{
+  font-family:var(--serif);font-size:clamp(2rem,3vw,2.8rem);
+  font-weight:300;color:var(--ink);margin-bottom:1.25rem;line-height:1.15;
+}
+.suite-copy h2 em{font-style:italic}
+.suite-copy p{
+  font-size:.88rem;font-weight:300;line-height:1.9;
+  color:var(--ink-lt);max-width:420px;margin-bottom:.75rem;
+}
+.suite-items{
+  list-style:none;margin:1.25rem 0 2rem;
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.suite-items li{
+  font-size:.78rem;font-weight:300;color:var(--ink-lt);
+  padding-left:1.25rem;position:relative;letter-spacing:.04em;
+}
+.suite-items li::before{
+  content:'—';position:absolute;left:0;color:var(--gold);font-weight:300;
+}
+
+/* ── RETAIL SHOP ── */
+#shop{padding:5.5rem 3rem;background:var(--cream)}
+.shop-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  max-width:1100px;margin:0 auto;background:var(--border);
+}
+.shop-card{background:var(--white);overflow:hidden;transition:opacity .25s}
+.shop-card:hover{opacity:.85}
+.shop-card .ph{height:280px}
+.shop-body{padding:1.75rem}
+.shop-body .eyebrow{margin-bottom:.5rem}
+.shop-body h3{
+  font-family:var(--serif);font-size:1.35rem;font-weight:300;
+  color:var(--ink);margin-bottom:.5rem;
+}
+.shop-body p{font-size:.78rem;line-height:1.8;color:var(--ink-lt)}
+
+/* ── PROCESS ── */
+#process{padding:5.5rem 3rem;background:var(--white)}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:1100px;margin:0 auto;
+  border:1px solid var(--border);
+}
+.step{
+  padding:2.5rem 2rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.step:last-child{border-right:none}
+.step-num{
+  font-family:var(--serif);font-size:2.5rem;font-weight:300;
+  color:var(--gold);opacity:.6;display:block;margin-bottom:1rem;line-height:1;
+}
+.step h4{
+  font-family:var(--serif);font-size:1.1rem;font-weight:400;
+  color:var(--ink);margin-bottom:.65rem;
+}
+.step p{font-size:.78rem;line-height:1.8;color:var(--ink-lt)}
+
+/* ── REVIEWS ── */
+#reviews{padding:5.5rem 3rem;background:var(--ink)}
+#reviews .section-label .eyebrow{color:rgba(255,255,255,.35)}
+#reviews .section-label h2{color:var(--white)}
+#reviews .section-label p{color:rgba(255,255,255,.45)}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,.06);
+  max-width:1100px;margin:0 auto 3rem;
+}
+.review{
+  background:var(--ink);padding:2.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.review-stars{color:var(--gold-lt);font-size:.72rem;letter-spacing:.1em}
+.review-text{
+  font-family:var(--serif);font-size:1.05rem;font-style:italic;
+  font-weight:300;line-height:1.85;color:rgba(255,255,255,.78);flex:1;
+}
+.review-author{
+  font-size:.6rem;font-weight:400;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(255,255,255,.32);
+}
+.reviews-footer{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.07);
+  flex-wrap:wrap;gap:1.5rem;
+}
+.reviews-rating{display:flex;align-items:baseline;gap:.75rem}
+.rating-num{
+  font-family:var(--serif);font-size:3.5rem;font-weight:300;
+  color:var(--white);line-height:1;
+}
+.rating-detail{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.35);line-height:1.75}
+.btn-ghost-lt{
+  font-size:.62rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);
+  padding:12px 24px;display:inline-block;transition:all .2s;
+}
+.btn-ghost-lt:hover{border-color:rgba(255,255,255,.6);color:var(--white)}
+
+/* ── BRANDS ── */
+#brands{padding:5rem 3rem;background:var(--cream)}
+.brands-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:1100px;margin:0 auto;
+  border:1px solid var(--border);
+}
+.brand-item{
+  padding:2rem;text-align:center;border-right:1px solid var(--border);
+}
+.brand-item:last-child{border-right:none}
+.brand-name{
+  font-family:var(--serif);font-size:1.15rem;font-weight:400;
+  color:var(--ink-lt);display:block;margin-bottom:.35rem;
+}
+.brand-desc{font-size:.68rem;font-weight:300;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+
+/* ── ABOUT ── */
+#about{display:grid;grid-template-columns:1fr 1fr;min-height:580px}
+.about-img .ph{height:100%;min-height:580px}
+.about-copy{
+  background:var(--blush);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 5rem 5rem 6rem;
+}
+.about-copy .eyebrow{margin-bottom:1.25rem}
+.about-copy h2{
+  font-family:var(--serif);font-size:clamp(2rem,3vw,2.8rem);
+  font-weight:300;color:var(--ink);margin-bottom:1.5rem;line-height:1.15;
+}
+.about-copy h2 em{font-style:italic}
+.about-copy p{
+  font-size:.88rem;line-height:1.9;color:var(--ink-lt);
+  margin-bottom:1rem;max-width:440px;
+}
+
+/* ── GALLERY ── */
+#gallery{padding:5rem 3rem;background:var(--white)}
+.gallery-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  max-width:1100px;margin:0 auto 2.5rem;
+}
+.gallery-head h2{
+  font-family:var(--serif);font-size:2.2rem;font-weight:300;color:var(--ink);
+}
+.gallery-head h2 em{font-style:italic}
+.gallery-head a{
+  font-size:.65rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:2px;
+  transition:border-color .2s;
+}
+.gallery-head a:hover{border-color:var(--gold)}
+.gallery-mosaic{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,1fr);
+  grid-template-rows:260px 260px;gap:2px;
+  background:var(--border);
+}
+.g1{grid-column:1/5;grid-row:1/3}.g1 .ph{height:100%}
+.g2{grid-column:5/8;grid-row:1}.g2 .ph{height:260px}
+.g3{grid-column:8/13;grid-row:1}.g3 .ph{height:260px}
+.g4{grid-column:5/9;grid-row:2}.g4 .ph{height:260px}
+.g5{grid-column:9/13;grid-row:2}.g5 .ph{height:260px}
+
+/* ── APPOINTMENT CTA ── */
+.appt-cta{
+  background:var(--blush);
+  padding:5rem 3rem;text-align:center;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.appt-cta h2{
+  font-family:var(--serif);font-size:clamp(2rem,3vw,3rem);
+  font-weight:300;color:var(--ink);margin-bottom:1rem;
+}
+.appt-cta h2 em{font-style:italic}
+.appt-cta p{
+  font-size:.88rem;font-weight:300;color:var(--ink-lt);
+  line-height:1.9;max-width:520px;margin:0 auto 2.5rem;
+}
+.appt-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ── LOCATION ── */
+#location{padding:5.5rem 3rem;background:var(--white)}
+.location-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
+}
+.location-map{width:100%;height:400px;border:1px solid var(--border)}
+.location-details h3{
+  font-family:var(--serif);font-size:1.8rem;font-weight:300;
+  color:var(--ink);margin-bottom:.35rem;
+}
+.location-details address{
+  font-style:normal;font-size:.82rem;font-weight:300;
+  color:var(--ink-lt);line-height:1.75;margin-bottom:1.75rem;
+}
+.hours-table{width:100%;border-collapse:collapse;margin-bottom:1.75rem}
+.hours-table td{
+  padding:7px 0;font-size:.8rem;font-weight:300;
+  color:var(--ink-lt);border-bottom:1px solid var(--border);
+}
+.hours-table td:last-child{text-align:right;color:var(--ink)}
+.location-note{
+  font-size:.78rem;font-weight:300;font-style:italic;
+  color:var(--gold);margin-bottom:1.75rem;
+}
+.location-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-sm{font-size:.62rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;transition:all .2s}
+.btn-sm-dark{background:var(--ink);color:var(--white)}
+.btn-sm-dark:hover{background:var(--gold)}
+.btn-sm-border{border:1px solid var(--border);color:var(--ink-lt)}
+.btn-sm-border:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.4);padding:4.5rem 3rem 2.5rem}
+.footer-inner{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  max-width:1100px;margin:0 auto;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:2rem;
+}
+.footer-logo-main{font-family:var(--script);font-size:2.1rem;color:var(--white);opacity:.9;margin-bottom:.3rem}
+.footer-logo-sub{font-size:.55rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-lt);opacity:.65;margin-bottom:1rem}
+.footer-desc{font-size:.8rem;font-weight:300;line-height:1.85;max-width:280px;margin-bottom:1.5rem}
+.footer-contact a{display:block;font-size:.78rem;font-weight:300;margin-bottom:.45rem;transition:color .2s}
+.footer-contact a:hover{color:rgba(255,255,255,.75)}
+.footer-col h5{font-size:.55rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:1.25rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col ul a{font-size:.8rem;font-weight:300;transition:color .2s}
+.footer-col ul a:hover{color:rgba(255,255,255,.75)}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.7rem;font-weight:300;flex-wrap:wrap;gap:.75rem;
+}
+.footer-socials{display:flex;gap:1.5rem}
+.footer-socials a:hover{color:rgba(255,255,255,.65)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .shop-grid{grid-template-columns:1fr 1fr}
+  .brands-grid{grid-template-columns:1fr 1fr}
+  .brand-item:nth-child(2){border-right:none}
+  .brand-item:nth-child(3){border-right:1px solid var(--border)}
+  .brand-item:nth-child(3),.brand-item:nth-child(4){border-top:1px solid var(--border)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  .nav-menu,.nav-phone{display:none}
+  .hero,.wedding-grid,.suite-showcase,#about{grid-template-columns:1fr}
+  .hero-img,.suite-img{display:none}
+  .hero-copy,.suite-copy,.about-copy{padding:3.5rem 1.75rem}
+  .tagline-bar{padding:1.5rem}
+  #weddings,#shop,#process,#reviews,#brands,#about,#gallery,#location{padding:3.5rem 1.5rem}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--border)}
+  .step:nth-child(2){border-right:none}
+  .reviews-grid{grid-template-columns:1fr}
+  .shop-grid{grid-template-columns:1fr}
+  .brands-grid{grid-template-columns:1fr 1fr}
+  .location-inner{grid-template-columns:1fr;gap:3rem}
+  .gallery-mosaic{display:flex;flex-direction:column;background:transparent;gap:2px}
+  .g1 .ph,.g2 .ph,.g3 .ph,.g4 .ph,.g5 .ph{height:200px}
+  .footer-inner{grid-template-columns:1fr}
+  .reviews-footer{flex-direction:column;align-items:flex-start}
+  .appt-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="nav-logo-main">RSVP</span>
+    <span class="nav-logo-sub">Hingham</span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#weddings">Weddings ▾</a>
+      <div class="dropdown">
+        <a href="#weddings">Wedding Invitations</a>
+        <a href="#weddings">Save the Dates</a>
+        <a href="#weddings">Day-of Details</a>
+        <a href="#weddings">Escort Cards</a>
+        <a href="#weddings">Programs &amp; Menus</a>
+        <a href="#weddings">Custom Suites</a>
+      </div>
+    </li>
+    <li><a href="#shop">Shop ▾</a>
+      <div class="dropdown">
+        <a href="#shop">Greeting Cards</a>
+        <a href="#shop">Personal Stationery</a>
+        <a href="#shop">Gift Wrap &amp; Ribbon</a>
+        <a href="#shop">Party Invitations</a>
+        <a href="#shop">Gifts &amp; Accessories</a>
+      </div>
+    </li>
+    <li><a href="#process">Our Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="nav-phone" href="tel:7817490754">781.749.0754</a>
+    <a class="nav-appt" href="#location">Book Appointment</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img">
+    <div class="ph" style="height:100%;min-height:640px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Hero — beautiful invitation suite flatlay<br>images/hero-main.jpg</span>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Hingham Square · Est. 2011</p>
+    <h1>Stationery &amp; gifts<br>for life's most<br><em>beautiful moments.</em></h1>
+    <p>A boutique shop in historic Hingham Square specializing in bespoke wedding stationery, fine greeting cards, and gifts for every celebration — curated and designed with a personal touch.</p>
+    <div class="hero-btns">
+      <a class="btn-dark" href="#weddings">Wedding Stationery</a>
+      <a class="btn-ghost" href="#shop">Browse the Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE BAR -->
+<div class="tagline-bar">
+  <p>Invitations, stationery &amp; inspiration for all life's celebrations</p>
+</div>
+
+<!-- WEDDINGS -->
+<section id="weddings">
+  <div class="section-label">
+    <p class="eyebrow">Our Specialty</p>
+    <h2>Wedding <em>stationery</em></h2>
+    <p>From your first save-the-date to the last place card, we create a cohesive, beautiful paper story for your day. Judy guides you through every decision with expertise, patience, and a genuine love for getting the details right.</p>
+  </div>
+  <div class="wedding-grid">
+    <div class="wedding-card">
+      <div class="ph" style="height:360px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Save the Dates &amp; Invitations<br>images/wedding-invitations.jpg</span>
+      </div>
+      <div class="wedding-body">
+        <p class="eyebrow">Before the Day</p>
+        <h3>Save the Dates &amp;<br><em>Invitations</em></h3>
+        <p>Your invitation sets the tone for everything that follows. We carry an extraordinary range of styles — letterpress, engraved, digital foil, flat print — from the finest designers in the business. Every suite is custom and personal.</p>
+        <a class="btn-outline" href="tel:7817490754">Schedule a Consultation</a>
+      </div>
+    </div>
+    <div class="wedding-card">
+      <div class="ph" style="height:360px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Day-of Paper Details<br>images/wedding-dayof.jpg</span>
+      </div>
+      <div class="wedding-body">
+        <p class="eyebrow">The Day Itself</p>
+        <h3>Day-of <em>details</em></h3>
+        <p>The beautiful backdrop of your ceremony and reception deserves equally beautiful paper. From ceremony programs and escort cards to menus, table numbers, and custom signage — we make it all cohesive and stunning.</p>
+        <a class="btn-outline" href="tel:7817490754">Schedule a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUITE SHOWCASE -->
+<section class="suite-showcase">
+  <div class="suite-img">
+    <div class="ph" style="height:100%;min-height:520px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Full wedding suite styled flatlay<br>images/suite-showcase.jpg</span>
+    </div>
+  </div>
+  <div class="suite-copy">
+    <p class="eyebrow">A Complete Suite</p>
+    <h2>Everything in<br><em>one place.</em></h2>
+    <p>We offer a true one-stop solution for all your wedding paper needs. Start with an in-person appointment and leave with a clear vision — and a partner to carry it through to the last detail.</p>
+    <ul class="suite-items">
+      <li>Save the Dates</li>
+      <li>Wedding Invitations &amp; Envelopes</li>
+      <li>RSVP Cards &amp; Details Cards</li>
+      <li>Ceremony Programs</li>
+      <li>Escort Cards &amp; Place Cards</li>
+      <li>Menus &amp; Table Numbers</li>
+      <li>Welcome Signs &amp; Custom Signage</li>
+      <li>Favor Tags &amp; Personalized Accessories</li>
+    </ul>
+    <a class="btn-dark" href="#location">Book an Appointment</a>
+  </div>
+</section>
+
+<!-- RETAIL SHOP -->
+<section id="shop">
+  <div class="section-label">
+    <p class="eyebrow">The Boutique</p>
+    <h2>Something for <em>every celebration</em></h2>
+    <p>Beyond weddings, RSVP is stocked with beautiful things for every occasion — birthdays, holidays, new babies, thank-you notes, and the simple pleasure of a well-chosen card.</p>
+  </div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="ph" style="height:280px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Greeting Cards display<br>images/shop-cards.jpg</span>
+      </div>
+      <div class="shop-body">
+        <p class="eyebrow">For Every Occasion</p>
+        <h3>Greeting Cards</h3>
+        <p>A curated collection of cards for every moment — birthdays, sympathy, congratulations, holidays, and everything in between. Brands include Rifle Paper Co., Crane, and local designers.</p>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="ph" style="height:280px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Personal stationery samples<br>images/shop-stationery.jpg</span>
+      </div>
+      <div class="shop-body">
+        <p class="eyebrow">Custom &amp; Boxed</p>
+        <h3>Personal Stationery</h3>
+        <p>There is nothing like a handwritten note on beautiful paper. We carry letterpress, monogrammed, engraved, and printed stationery from Haute Papier, Boatman Geller, William Arthur, and Crane.</p>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="ph" style="height:280px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Gift wrap, ribbon, tissue<br>images/shop-giftwrap.jpg</span>
+      </div>
+      <div class="shop-body">
+        <p class="eyebrow">The Finishing Touch</p>
+        <h3>Gift Wrap &amp; Gifts</h3>
+        <p>Beautiful wrapping paper, ribbon, tissue, and tags — plus a thoughtfully chosen selection of gifts and accessories to complement any celebration. Curbside pickup available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">
+    <p class="eyebrow">How It Works</p>
+    <h2>Our <em>process</em></h2>
+    <p>Every wedding suite starts with a conversation. We make the experience as easy and enjoyable as the result is beautiful.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h4>Appointment</h4>
+      <p>Schedule an in-person or evening appointment. We sit down together, look through samples, and listen carefully to your vision and style.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h4>Design</h4>
+      <p>Judy curates options based on your preferences, then works with you to customize every detail — paper, printing style, wording, and layout.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h4>Proof &amp; Refine</h4>
+      <p>You review proofs and we refine until everything is exactly right. Our in-house printshop means quick turnaround without compromising quality.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <h4>Delivered</h4>
+      <p>Your finished suite is ready to mail and ready to impress. Many couples return for day-of details after seeing how beautiful the invitations turned out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label">
+    <p class="eyebrow">What Couples Say</p>
+    <h2>Loved by the <em>couples we serve</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Judy was phenomenal from start to finish. She guided us through every decision — material, wording, sizing — and her expertise was a huge value. The entire suite was a work of art."</p>
+      <div class="review-author">Wedding Couple · WeddingWire</div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We had a tight timeline and Judy took on the challenge with a great attitude. She listened intently, made great suggestions, and helped us customize our vision while keeping us supported throughout."</p>
+      <div class="review-author">Bride &amp; Groom · WeddingWire</div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Judy and the RSVP team were exceptional partners. They provided all of our invitations and day-of signage — everything was stunning with excellent quality. We received so many compliments."</p>
+      <div class="review-author">October 2024 Wedding · WeddingWire</div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Judy absolutely nailed our vision for our destination mountain wedding. She was so knowledgeable and guided us through all the options and etiquette. We couldn't have been happier. Thank you, Judy!"</p>
+      <div class="review-author">Destination Wedding · The Knot</div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Judy was wonderful to work with from the start — creative, fun and timely. Many compliments from our guests on her work. Would come back again and again. Thank you, RSVP!"</p>
+      <div class="review-author">Wedding Guest · The Knot</div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Judy and her team are wonderful. She offers tremendous expertise and has great taste. The wedding invitations and day-of stationery came out beautiful. Highly, highly recommend."</p>
+      <div class="review-author">Bride · WeddingWire</div>
+    </div>
+  </div>
+  <div class="reviews-footer">
+    <div class="reviews-rating">
+      <span class="rating-num">5.0</span>
+      <div class="rating-detail">★★★★★ WeddingWire &amp; The Knot<br>27+ reviews · Highly Recommended Vendor</div>
+    </div>
+    <a class="btn-ghost-lt" href="https://www.weddingwire.com/reviews/rsvp-for-the-perfect-party-hingham/e828fe485951c788.html" target="_blank">Read All Reviews</a>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-label">
+    <p class="eyebrow">Our Designers</p>
+    <h2>The finest names <em>in paper.</em></h2>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-item">
+      <span class="brand-name">Crane &amp; Co.</span>
+      <span class="brand-desc">Fine stationery since 1801</span>
+    </div>
+    <div class="brand-item">
+      <span class="brand-name">William Arthur</span>
+      <span class="brand-desc">Luxury invitations</span>
+    </div>
+    <div class="brand-item">
+      <span class="brand-name">Haute Papier</span>
+      <span class="brand-desc">Letterpress &amp; custom</span>
+    </div>
+    <div class="brand-item">
+      <span class="brand-name">Boatman Geller</span>
+      <span class="brand-desc">Personalized stationery</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img">
+    <div class="ph" style="height:100%;min-height:580px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Judy Varney in the shop<br>images/about-judy.jpg</span>
+    </div>
+  </div>
+  <div class="about-copy">
+    <p class="eyebrow">About RSVP</p>
+    <h2>Meet <em>Judy Varney.</em></h2>
+    <p>RSVP was born from a lifelong love of beautiful paper and a career that moved from marketing to large-scale event production — sports sponsorships, civic events, and the celebrations she loved most of all: weddings.</p>
+    <p>A Hingham local with a passion for detail and a deep commitment to personal service, Judy opened RSVP in 2011 on the corner of South and Main Streets in historic Hingham Square. The shop has become a destination for couples across the South Shore and beyond.</p>
+    <p>Her approach is simple: listen carefully, guide thoughtfully, and deliver something beautiful. Every client gets Judy's full attention and genuine enthusiasm — whether they're ordering a single box of notecards or an entire wedding suite.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-head">
+    <h2>From <em>the shop</em></h2>
+    <a href="https://www.instagram.com/rsvphingham/" target="_blank">@rsvphingham ↗</a>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="g1"><div class="ph" style="height:100%">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Feature — invitation suite<br>images/gallery-1.jpg</span>
+    </div></div>
+    <div class="g2"><div class="ph" style="height:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>images/gallery-2.jpg</span></div></div>
+    <div class="g3"><div class="ph" style="height:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>images/gallery-3.jpg</span></div></div>
+    <div class="g4"><div class="ph" style="height:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>images/gallery-4.jpg</span></div></div>
+    <div class="g5"><div class="ph" style="height:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>images/gallery-5.jpg</span></div></div>
+  </div>
+</section>
+
+<!-- APPOINTMENT CTA -->
+<div class="appt-cta">
+  <h2>Ready to start your <em>suite?</em></h2>
+  <p>Appointments are available Monday through Saturday, 10am–5pm, and evenings by request. Call, email, or stop by — we'd love to meet you and start bringing your vision to life.</p>
+  <div class="appt-btns">
+    <a class="btn-dark" href="tel:7817490754">Call 781.749.0754</a>
+    <a class="btn-outline" href="mailto:rsvphingham@aol.com">Email Us</a>
+    <a class="btn-ghost" href="#location">Find the Shop</a>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-label">
+    <p class="eyebrow">Visit Us</p>
+    <h2>Find us in <em>Hingham Square</em></h2>
+  </div>
+  <div class="location-inner">
+    <iframe class="location-map"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2953.7!2d-70.8913!3d42.2414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e36149%3A0x1!2s37+Main+St%2C+Hingham%2C+MA+02043!5e0!3m2!1sen!2sus!4v1"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="RSVP Hingham location">
+    </iframe>
+    <div class="location-details">
+      <h3>RSVP Hingham</h3>
+      <address>37 Main Street, Hingham Square<br>Hingham, MA 02043</address>
+      <table class="hours-table">
+        <tr><td>Monday – Saturday</td><td>10:00 am – 5:00 pm</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+        <tr><td>Evenings</td><td>By appointment</td></tr>
+      </table>
+      <p class="location-note">Evening appointments available — just call or email to arrange.</p>
+      <div class="location-btns">
+        <a class="btn-sm btn-sm-dark" href="https://maps.google.com/?q=37+Main+St+Hingham+MA" target="_blank">Get Directions</a>
+        <a class="btn-sm btn-sm-border" href="tel:7817490754">781.749.0754</a>
+        <a class="btn-sm btn-sm-border" href="mailto:rsvphingham@aol.com">Email</a>
+        <a class="btn-sm btn-sm-border" href="https://www.instagram.com/rsvphingham/" target="_blank">Instagram</a>
+        <a class="btn-sm btn-sm-border" href="https://www.facebook.com/p/RSVP-for-the-perfect-party-100035435366230/" target="_blank">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo-main">RSVP</div>
+      <div class="footer-logo-sub">Hingham · Est. 2011</div>
+      <p class="footer-desc">A stationery, gift, and wedding invitation boutique in historic Hingham Square. Owned and curated by Judy Varney — because every celebration deserves beautiful paper.</p>
+      <div class="footer-contact">
+        <a href="tel:7817490754">781.749.0754</a>
+        <a href="mailto:rsvphingham@aol.com">rsvphingham@aol.com</a>
+        <a href="http://www.rsvphingham.com" target="_blank">rsvphingham.com</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Weddings</h5>
+      <ul>
+        <li><a href="#weddings">Save the Dates</a></li>
+        <li><a href="#weddings">Invitations</a></li>
+        <li><a href="#weddings">Programs</a></li>
+        <li><a href="#weddings">Escort Cards</a></li>
+        <li><a href="#weddings">Menus</a></li>
+        <li><a href="#weddings">Custom Signage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#shop">Greeting Cards</a></li>
+        <li><a href="#shop">Personal Stationery</a></li>
+        <li><a href="#shop">Gift Wrap</a></li>
+        <li><a href="#shop">Party Invitations</a></li>
+        <li><a href="#shop">Gifts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#location">Hours &amp; Location</a></li>
+        <li><a href="#about">About Judy</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="https://www.instagram.com/rsvphingham/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/p/RSVP-for-the-perfect-party-100035435366230/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.weddingwire.com/biz/rsvp-for-the-perfect-party-hingham/e828fe485951c788.html" target="_blank">WeddingWire</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 RSVP Hingham · 37 Main Street, Hingham Square, MA 02043</span>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/rsvphingham/" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/p/RSVP-for-the-perfect-party-100035435366230/" target="_blank">Facebook</a>
+      <a href="https://www.weddingwire.com/biz/rsvp-for-the-perfect-party-hingham/e828fe485951c788.html" target="_blank">WeddingWire</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
